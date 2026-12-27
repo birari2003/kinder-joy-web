@@ -2,5 +2,5 @@
   "name": "Kinder Joy Manufacturing Portal",
   "description": "Enterprise toy manufacturing management, QR batch traceability, quality inspection, and rework workflow platform for Ferrero Rocher production.",
   "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+  "majorCapabilities": []
 }

@@ -2,7 +2,6 @@ import { useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import {
   Building2,
-  Code2,
   Plus,
   RotateCcw,
   ShieldCheck,
@@ -216,14 +215,6 @@ export function SettingsPage({
             ) : undefined
           ) : (
             <>
-              <a
-                href="/api/v1/openapi.json"
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-[9px] border border-[#DFD2CC] bg-white hover:bg-[#FFF6F0] text-[#650B1B] text-[12.5px] font-medium px-3 py-2"
-              >
-                <Code2 className="w-4 h-4" /> OpenAPI Spec
-              </a>
               {can('settings:manage') && (
                 <SecondaryButton onClick={() => void handleResetDemo()}>
                   <RotateCcw className="w-4 h-4" /> Reset Sample Data

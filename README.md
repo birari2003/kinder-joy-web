@@ -15,6 +15,13 @@ View your app in AI Studio: https://ai.studio/apps/da28f270-6aec-4fc6-8303-b171d
 
 1. Install dependencies:
    `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
+2. Run the app:
    `npm run dev`
+
+No backend or `.env` file is needed. The app starts from
+`src/local-api/factory-db.json`, and changes are saved in the browser's localStorage.
+
+## Deploy to Netlify
+
+- Build command: `npm run build`
+- Publish directory: `dist`

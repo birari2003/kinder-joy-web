@@ -1,4 +1,4 @@
-import { Router, type Request, type Response } from 'express';
+import { LocalRouter, type Request, type Response } from './router';
 import { z } from 'zod';
 import type {
   PermissionKey,
@@ -6,7 +6,7 @@ import type {
   ProductionStageRun,
   RoleId,
   StageName,
-} from '../src/types/domain.js';
+} from '../types/domain';
 import {
   appendAudit,
   appendNotification,
@@ -19,9 +19,9 @@ import {
   recordIdempotency,
   resetDb,
   saveDb,
-} from './store.js';
+} from './store';
 
-export const apiRouter = Router();
+export const apiRouter = new LocalRouter();
 
 interface ActorContext {
   name: string;
@@ -61,42 +61,6 @@ function requirePerm(req: Request, res: Response, perm: PermissionKey): ActorCon
   }
   return actor;
 }
-
-// ============================================================
-// HEALTH & OPENAPI CONTRACT (Flutter Mobile Ready)
-// ============================================================
-apiRouter.get('/health', (_req, res) => {
-  sendOk(res, 'Kinder Joy Manufacturing API operational', {
-    status: 'ok',
-    timestamp: new Date().toISOString(),
-  });
-});
-
-apiRouter.get('/openapi.json', (_req, res) => {
-  res.json({
-    openapi: '3.0.3',
-    info: {
-      title: 'Kinder Joy Toy Manufacturing Management API',
-      version: '1.0.0',
-      description: 'Centralized REST API for Web Portal and future Flutter QR Mobile App.',
-    },
-    servers: [{ url: '/api/v1' }],
-    paths: {
-      '/dashboard': { get: { summary: 'Get aggregated dashboard KPIs and trends' } },
-      '/purchase-orders': { get: { summary: 'List POs' }, post: { summary: 'Create PO' } },
-      '/production-plans': { get: { summary: 'List plans' }, post: { summary: 'Create production plan' } },
-      '/procurement/overview': { get: { summary: 'Get raw materials, BOMs, lots, orders, ledger' } },
-      '/batches': { get: { summary: 'List production batches' }, post: { summary: 'Create batch with QR' } },
-      '/batches/{id}/stages/{stageId}': { patch: { summary: 'Start, update, or complete stage run with reconciliation' } },
-      '/qr/scan/{token}': { post: { summary: 'Scan opaque QR token for Flutter mobile or web lookup' } },
-      '/quality/overview': { get: { summary: 'Get QC inspections, NCRs, rework orders, defects, storage' } },
-      '/rework': { post: { summary: 'Create rework order from NCR' } },
-      '/dispatch/overview': { get: { summary: 'Get dispatches, customer QC reports, eligible stock' } },
-      '/reports/{type}': { get: { summary: 'Get structured report dataset' } },
-      '/settings': { get: { summary: 'Get system settings, RBAC matrix, machines, audit logs' } },
-    },
-  });
-});
 
 // ============================================================
 // DASHBOARD

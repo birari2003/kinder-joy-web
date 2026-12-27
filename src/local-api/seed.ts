@@ -1,4 +1,4 @@
-import type { FactoryDatabase, RoleDefinition } from '../src/types/domain.js';
+import type { FactoryDatabase, RoleDefinition } from '../types/domain';
 
 export const ROLE_DEFINITIONS: RoleDefinition[] = [
   {

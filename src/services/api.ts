@@ -1,3 +1,4 @@
+import { apiRouter } from '../local-api/routes';
 import type { ApiEnvelope, ApiErrorEnvelope, RoleId } from '../types/domain';
 
 let activeActor: { name: string; role: RoleId } = {
@@ -35,13 +36,15 @@ export async function apiRequest<T>(
     ...(headers as Record<string, string> | undefined),
   };
 
-  const res = await fetch(`/api/v1${path}`, {
-    ...rest,
-    headers: reqHeaders,
-  });
+  const res = apiRouter.handle(
+    rest.method ?? 'GET',
+    path,
+    reqHeaders,
+    rest.body as string | undefined
+  );
 
-  const payload = (await res.json()) as ApiEnvelope<T> | ApiErrorEnvelope;
-  if (!res.ok || !payload.success) {
+  const payload = res.payload as ApiEnvelope<T> | ApiErrorEnvelope;
+  if (!payload.success) {
     const err = payload as ApiErrorEnvelope;
     throw new ApiClientError(
       res.status,

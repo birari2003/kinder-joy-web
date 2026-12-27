@@ -1,6 +1,3 @@
-import fs from 'node:fs';
-import path from 'node:path';
-import crypto from 'node:crypto';
 import type {
   AuditLog,
   DashboardSummary,
@@ -8,38 +5,37 @@ import type {
   PermissionKey,
   RoleId,
   StageName,
-} from '../src/types/domain.js';
-import { createSeedDatabase } from './seed.js';
+} from '../types/domain';
+import initialData from './factory-db.json';
+import { createSeedDatabase } from './seed';
 
-const DATA_DIR = path.resolve(process.cwd(), 'data');
-const DB_FILE = path.join(DATA_DIR, 'factory-db.json');
+const STORAGE_KEY = 'kinder-joy-factory-db';
 
 let memoryDb: FactoryDatabase | null = null;
 
+/** Loads this browser's saved data, or factory-db.json on first visit. */
 export function getDb(): FactoryDatabase {
   if (memoryDb) return memoryDb;
-  if (fs.existsSync(DB_FILE)) {
-    try {
-      const raw = fs.readFileSync(DB_FILE, 'utf-8');
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
       memoryDb = JSON.parse(raw) as FactoryDatabase;
       return memoryDb;
-    } catch {
-      // Corrupt file fallback — re-seed cleanly
     }
+  } catch {
+    // Storage blocked or corrupt: fall back to the bundled data
   }
-  memoryDb = createSeedDatabase();
-  saveDb();
+  memoryDb = structuredClone(initialData) as unknown as FactoryDatabase;
   return memoryDb;
 }
 
 export function saveDb(): void {
   if (!memoryDb) return;
-  if (!fs.existsSync(DATA_DIR)) {
-    fs.mkdirSync(DATA_DIR, { recursive: true });
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(memoryDb));
+  } catch (err) {
+    console.warn('Changes could not be saved in this browser and will be lost on reload.', err);
   }
-  const tmpFile = `${DB_FILE}.tmp`;
-  fs.writeFileSync(tmpFile, JSON.stringify(memoryDb, null, 2), 'utf-8');
-  fs.renameSync(tmpFile, DB_FILE);
 }
 
 export function resetDb(): FactoryDatabase {
@@ -48,12 +44,17 @@ export function resetDb(): FactoryDatabase {
   return memoryDb;
 }
 
+function randomHex(byteCount: number): string {
+  const bytes = crypto.getRandomValues(new Uint8Array(byteCount));
+  return Array.from(bytes, (b) => b.toString(16).padStart(2, '0')).join('');
+}
+
 export function generateId(prefix: string): string {
-  return `${prefix}-${crypto.randomBytes(4).toString('hex')}`;
+  return `${prefix}-${randomHex(4)}`;
 }
 
 export function generateOpaqueToken(): string {
-  return `kj_tok_${crypto.randomBytes(6).toString('hex')}`;
+  return `kj_tok_${randomHex(6)}`;
 }
 
 export function hasPermission(roleId: RoleId, permission: PermissionKey): boolean {
