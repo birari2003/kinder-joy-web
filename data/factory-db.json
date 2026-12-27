@@ -1,0 +1,2390 @@
+{
+  "company": {
+    "companyName": "Kinder Joy Toy Manufacturing Pvt. Ltd.",
+    "plantName": "Pune Precision Toy Plant — Unit II",
+    "email": "operations@kinderjoy-mfg.example",
+    "phone": "+91 20 6740 8800",
+    "address": "Plot B-14, Chakan Industrial Area Phase II, Pune, Maharashtra 410501",
+    "qrPrefix": "KJ-QR",
+    "autoReserveMaterials": true,
+    "requireFinalQcApproval": true,
+    "allowNegativeStock": false,
+    "auditRetentionDays": 2555
+  },
+  "roles": [
+    {
+      "id": "super_admin",
+      "name": "Admin",
+      "description": "Full administrative access across all manufacturing modules and settings.",
+      "permissions": [
+        "dashboard:view",
+        "po:view",
+        "po:manage",
+        "po:approve",
+        "planning:manage",
+        "procurement:view",
+        "procurement:manage",
+        "inventory:adjust",
+        "manufacturing:view",
+        "manufacturing:operate",
+        "manufacturing:approve",
+        "qr:generate",
+        "quality:view",
+        "quality:inspect",
+        "quality:manage",
+        "rework:approve",
+        "storage:manage",
+        "dispatch:view",
+        "dispatch:manage",
+        "dispatch:close",
+        "reports:view",
+        "settings:manage"
+      ]
+    },
+    {
+      "id": "production_manager",
+      "name": "Production Manager",
+      "description": "Manages production planning, batch creation, workflow assignment, and output tracking.",
+      "permissions": [
+        "dashboard:view",
+        "po:view",
+        "planning:manage",
+        "procurement:view",
+        "manufacturing:view",
+        "manufacturing:operate",
+        "manufacturing:approve",
+        "qr:generate",
+        "quality:view",
+        "reports:view"
+      ]
+    },
+    {
+      "id": "procurement_manager",
+      "name": "Procurement Manager",
+      "description": "Manages raw materials, BOM shortages, suppliers, and procurement orders.",
+      "permissions": [
+        "dashboard:view",
+        "po:view",
+        "procurement:view",
+        "procurement:manage",
+        "reports:view"
+      ]
+    },
+    {
+      "id": "warehouse_manager",
+      "name": "Warehouse Manager",
+      "description": "Handles raw material receipts, lot traceability, and finished-goods racks.",
+      "permissions": [
+        "dashboard:view",
+        "procurement:view",
+        "procurement:manage",
+        "inventory:adjust",
+        "quality:view",
+        "storage:manage",
+        "reports:view"
+      ]
+    },
+    {
+      "id": "production_supervisor",
+      "name": "Production Supervisor",
+      "description": "Runs assigned floor departments, updates operations, and approves stage completion.",
+      "permissions": [
+        "dashboard:view",
+        "manufacturing:view",
+        "manufacturing:operate",
+        "manufacturing:approve",
+        "qr:generate",
+        "quality:view"
+      ]
+    },
+    {
+      "id": "factory_operator",
+      "name": "Factory Operator",
+      "description": "Scans QR tokens and updates stage run output and checklist results.",
+      "permissions": [
+        "dashboard:view",
+        "manufacturing:view",
+        "manufacturing:operate"
+      ]
+    },
+    {
+      "id": "quality_manager",
+      "name": "Quality Manager",
+      "description": "Investigates NCRs, assigns root-cause stages, and approves rework orders.",
+      "permissions": [
+        "dashboard:view",
+        "manufacturing:view",
+        "quality:view",
+        "quality:inspect",
+        "quality:manage",
+        "rework:approve",
+        "storage:manage",
+        "reports:view"
+      ]
+    },
+    {
+      "id": "qc_inspector",
+      "name": "QC Inspector",
+      "description": "Executes in-process and final inspections and logs defect reports.",
+      "permissions": [
+        "dashboard:view",
+        "manufacturing:view",
+        "quality:view",
+        "quality:inspect"
+      ]
+    },
+    {
+      "id": "dispatch_manager",
+      "name": "Dispatch Manager",
+      "description": "Validates dispatch eligibility, records dispatches, customer QC, and closures.",
+      "permissions": [
+        "dashboard:view",
+        "po:view",
+        "quality:view",
+        "dispatch:view",
+        "dispatch:manage",
+        "dispatch:close",
+        "reports:view"
+      ]
+    },
+    {
+      "id": "management_viewer",
+      "name": "Management Viewer",
+      "description": "Read-only visibility into KPIs, traceability, quality metrics, and reports.",
+      "permissions": [
+        "dashboard:view",
+        "po:view",
+        "procurement:view",
+        "manufacturing:view",
+        "quality:view",
+        "dispatch:view",
+        "reports:view"
+      ]
+    }
+  ],
+  "users": [
+    {
+      "id": "usr-01",
+      "employeeCode": "EMP-1001",
+      "name": "Gaurav Birari",
+      "email": "gaurav.birari@kinderjoy-mfg.example",
+      "department": "Executive Operations",
+      "roleId": "super_admin",
+      "active": true,
+      "avatarUrl": "/assets/images/avatar-admin.png"
+    },
+    {
+      "id": "usr-02",
+      "employeeCode": "EMP-1012",
+      "name": "Rahul Sharma",
+      "email": "rahul.sharma@kinderjoy-mfg.example",
+      "department": "Printing",
+      "roleId": "production_supervisor",
+      "active": true
+    },
+    {
+      "id": "usr-03",
+      "employeeCode": "EMP-1018",
+      "name": "Sneha Patil",
+      "email": "sneha.patil@kinderjoy-mfg.example",
+      "department": "Quality Assurance",
+      "roleId": "quality_manager",
+      "active": true
+    },
+    {
+      "id": "usr-04",
+      "employeeCode": "EMP-1024",
+      "name": "Amit Deshmukh",
+      "email": "amit.deshmukh@kinderjoy-mfg.example",
+      "department": "Molding",
+      "roleId": "production_manager",
+      "active": true
+    },
+    {
+      "id": "usr-05",
+      "employeeCode": "EMP-1030",
+      "name": "Priya Nair",
+      "email": "priya.nair@kinderjoy-mfg.example",
+      "department": "Procurement",
+      "roleId": "procurement_manager",
+      "active": true
+    },
+    {
+      "id": "usr-06",
+      "employeeCode": "EMP-1035",
+      "name": "Vikram Kulkarni",
+      "email": "vikram.kulkarni@kinderjoy-mfg.example",
+      "department": "Warehouse",
+      "roleId": "warehouse_manager",
+      "active": true
+    },
+    {
+      "id": "usr-07",
+      "employeeCode": "EMP-1041",
+      "name": "Kiran Joshi",
+      "email": "kiran.joshi@kinderjoy-mfg.example",
+      "department": "Welding",
+      "roleId": "factory_operator",
+      "active": true
+    },
+    {
+      "id": "usr-08",
+      "employeeCode": "EMP-1048",
+      "name": "Meera Sawant",
+      "email": "meera.sawant@kinderjoy-mfg.example",
+      "department": "Quality Assurance",
+      "roleId": "qc_inspector",
+      "active": true
+    },
+    {
+      "id": "usr-09",
+      "employeeCode": "EMP-1055",
+      "name": "Rohan Mehta",
+      "email": "rohan.mehta@kinderjoy-mfg.example",
+      "department": "Dispatch & Logistics",
+      "roleId": "dispatch_manager",
+      "active": true
+    }
+  ],
+  "departments": [
+    {
+      "id": "dept-1",
+      "code": "MLD",
+      "name": "Molding",
+      "supervisorName": "Amit Deshmukh"
+    },
+    {
+      "id": "dept-2",
+      "code": "ASM",
+      "name": "Pre-Assembly",
+      "supervisorName": "Suresh Jadhav"
+    },
+    {
+      "id": "dept-3",
+      "code": "WLD",
+      "name": "Welding",
+      "supervisorName": "Kiran Joshi"
+    },
+    {
+      "id": "dept-4",
+      "code": "PRT",
+      "name": "Printing",
+      "supervisorName": "Rahul Sharma"
+    },
+    {
+      "id": "dept-5",
+      "code": "QCA",
+      "name": "Quality Assurance",
+      "supervisorName": "Sneha Patil"
+    },
+    {
+      "id": "dept-6",
+      "code": "WHL",
+      "name": "Warehouse",
+      "supervisorName": "Vikram Kulkarni"
+    },
+    {
+      "id": "dept-7",
+      "code": "DSP",
+      "name": "Dispatch & Logistics",
+      "supervisorName": "Rohan Mehta"
+    }
+  ],
+  "machines": [
+    {
+      "id": "mch-1",
+      "code": "INJ-01",
+      "name": "Engel Victory 120T Injection",
+      "stage": "Molding",
+      "department": "Molding",
+      "status": "Active"
+    },
+    {
+      "id": "mch-2",
+      "code": "INJ-02",
+      "name": "Arburg Allrounder 90T",
+      "stage": "Molding",
+      "department": "Molding",
+      "status": "Active"
+    },
+    {
+      "id": "mch-3",
+      "code": "ASM-01",
+      "name": "Linear Snap-Fit Bench A1",
+      "stage": "Pre-Assembly",
+      "department": "Pre-Assembly",
+      "status": "Active"
+    },
+    {
+      "id": "mch-4",
+      "code": "WLD-01",
+      "name": "Branson Ultrasonic Welder U4",
+      "stage": "Welding",
+      "department": "Welding",
+      "status": "Active"
+    },
+    {
+      "id": "mch-5",
+      "code": "WLD-02",
+      "name": "Herrmann HiQ Ultrasonic U2",
+      "stage": "Welding",
+      "department": "Welding",
+      "status": "Maintenance"
+    },
+    {
+      "id": "mch-6",
+      "code": "PRT-01",
+      "name": "Tampoprint 4-Color Pad Printer",
+      "stage": "Printing",
+      "department": "Printing",
+      "status": "Active"
+    },
+    {
+      "id": "mch-7",
+      "code": "PRT-02",
+      "name": "Comec Precision Pad Press",
+      "stage": "Printing",
+      "department": "Printing",
+      "status": "Active"
+    }
+  ],
+  "customers": [
+    {
+      "id": "cust-1",
+      "code": "FERR-IN",
+      "name": "Ferrero Rocher",
+      "contactPerson": "Elena Conti",
+      "email": "supply.india@ferrero.example",
+      "location": "Baramati, Maharashtra"
+    },
+    {
+      "id": "cust-2",
+      "code": "FERR-EU",
+      "name": "Ferrero Europe",
+      "contactPerson": "Marco Rossi",
+      "email": "vendor.qc@ferrero-eu.example",
+      "location": "Alba, Italy"
+    }
+  ],
+  "products": [
+    {
+      "id": "prod-1",
+      "code": "KJ-TOY-XYZ",
+      "name": "Kinder Joy Toy XYZ",
+      "variant": "Turbo Racer (Red/Yellow)",
+      "type": "assembly",
+      "workflowVersion": "WF-ASM-v2.1",
+      "stages": [
+        "Molding",
+        "Pre-Assembly",
+        "Welding",
+        "Printing"
+      ],
+      "unit": "pcs",
+      "specifications": "Food-contact ABS body, ultrasonic chassis weld >= 45N, 4-color non-toxic pad print.",
+      "active": true
+    },
+    {
+      "id": "prod-2",
+      "code": "KJ-TOY-ABC",
+      "name": "Kinder Joy Toy ABC",
+      "variant": "Pocket Figurine (Blue)",
+      "type": "direct",
+      "workflowVersion": "WF-DIR-v1.4",
+      "stages": [
+        "Molding",
+        "Printing"
+      ],
+      "unit": "pcs",
+      "specifications": "Single-piece polypropylene figurine, direct molding to pad printing. EN-71 compliant.",
+      "active": true
+    },
+    {
+      "id": "prod-3",
+      "code": "KJ-TOY-DEF",
+      "name": "Kinder Joy Toy DEF",
+      "variant": "Mini Jet Flyer",
+      "type": "assembly",
+      "workflowVersion": "WF-ASM-v2.1",
+      "stages": [
+        "Molding",
+        "Pre-Assembly",
+        "Welding",
+        "Printing"
+      ],
+      "unit": "pcs",
+      "specifications": "Two-shell wing assembly with ultrasonic seam weld and matte decal finish.",
+      "active": true
+    },
+    {
+      "id": "prod-4",
+      "code": "KJ-TOY-GHI",
+      "name": "Kinder Joy Toy GHI",
+      "variant": "Safari Animal Set",
+      "type": "direct",
+      "workflowVersion": "WF-DIR-v1.4",
+      "stages": [
+        "Molding",
+        "Printing"
+      ],
+      "unit": "pcs",
+      "specifications": "Single-shot TPE/PP molded figure with glossy eye & stripe pad print.",
+      "active": true
+    },
+    {
+      "id": "prod-5",
+      "code": "KJ-TOY-JKL",
+      "name": "Kinder Joy Toy JKL",
+      "variant": "Space Shuttle Capsule",
+      "type": "assembly",
+      "workflowVersion": "WF-ASM-v2.1",
+      "stages": [
+        "Molding",
+        "Pre-Assembly",
+        "Welding",
+        "Printing"
+      ],
+      "unit": "pcs",
+      "specifications": "Three-part capsule with snap-in cockpit, ultrasonic weld, and metallic print band.",
+      "active": true
+    }
+  ],
+  "suppliers": [
+    {
+      "id": "sup-1",
+      "code": "SUP-POL",
+      "name": "Polymers India Corp",
+      "contactName": "Rajeev Gupta",
+      "email": "sales@polymersindia.example",
+      "leadTimeDays": 5
+    },
+    {
+      "id": "sup-2",
+      "code": "SUP-INK",
+      "name": "ChromaSafe Inks Ltd",
+      "contactName": "Neha Verma",
+      "email": "orders@chromasafe.example",
+      "leadTimeDays": 4
+    },
+    {
+      "id": "sup-3",
+      "code": "SUP-PIG",
+      "name": "EuroColor Masterbatch",
+      "contactName": "Hans Weber",
+      "email": "export@eurocolor.example",
+      "leadTimeDays": 7
+    }
+  ],
+  "rawMaterials": [
+    {
+      "id": "mat-1",
+      "code": "RM-ABS-01",
+      "name": "Food-Grade ABS Resin",
+      "category": "Polymer Resin",
+      "unit": "kg",
+      "minimumStock": 2000,
+      "currentStock": 5800,
+      "reservedStock": 1200,
+      "preferredSupplierId": "sup-1",
+      "preferredSupplierName": "Polymers India Corp",
+      "description": "High-impact food-contact compliant ABS granules for assembly toys.",
+      "active": true
+    },
+    {
+      "id": "mat-2",
+      "code": "RM-PP-02",
+      "name": "Polypropylene Homopolymer",
+      "category": "Polymer Resin",
+      "unit": "kg",
+      "minimumStock": 1800,
+      "currentStock": 4950,
+      "reservedStock": 850,
+      "preferredSupplierId": "sup-1",
+      "preferredSupplierName": "Polymers India Corp",
+      "description": "Single-shot molding PP resin for direct finished figurines.",
+      "active": true
+    },
+    {
+      "id": "mat-3",
+      "code": "RM-MB-RED",
+      "name": "Masterbatch Pigment (Toy Red)",
+      "category": "Pigment",
+      "unit": "kg",
+      "minimumStock": 350,
+      "currentStock": 210,
+      "reservedStock": 90,
+      "preferredSupplierId": "sup-3",
+      "preferredSupplierName": "EuroColor Masterbatch",
+      "description": "EN-71 certified vivid red color masterbatch.",
+      "active": true
+    },
+    {
+      "id": "mat-4",
+      "code": "RM-MB-YLW",
+      "name": "Masterbatch Pigment (Solar Yellow)",
+      "category": "Pigment",
+      "unit": "kg",
+      "minimumStock": 300,
+      "currentStock": 820,
+      "reservedStock": 120,
+      "preferredSupplierId": "sup-3",
+      "preferredSupplierName": "EuroColor Masterbatch",
+      "description": "Lead-free yellow masterbatch for toy trim components.",
+      "active": true
+    },
+    {
+      "id": "mat-5",
+      "code": "RM-INK-NT",
+      "name": "Non-Toxic Pad Printing Ink Set",
+      "category": "Printing Consumables",
+      "unit": "kg",
+      "minimumStock": 250,
+      "currentStock": 180,
+      "reservedStock": 75,
+      "preferredSupplierId": "sup-2",
+      "preferredSupplierName": "ChromaSafe Inks Ltd",
+      "description": "4-color fast-curing toy-safe pad printing ink.",
+      "active": true
+    },
+    {
+      "id": "mat-6",
+      "code": "RM-PKG-CR",
+      "name": "Inner Protective Poly Trays",
+      "category": "Packaging",
+      "unit": "kg",
+      "minimumStock": 400,
+      "currentStock": 540,
+      "reservedStock": 160,
+      "preferredSupplierId": "sup-1",
+      "preferredSupplierName": "Polymers India Corp",
+      "description": "Moisture-barrier trays for finished goods rack storage.",
+      "active": true
+    }
+  ],
+  "boms": [
+    {
+      "id": "bom-1",
+      "productId": "prod-1",
+      "productName": "Kinder Joy Toy XYZ",
+      "version": "BOM-XYZ-v2.0",
+      "effectiveDate": "2026-10-01",
+      "items": [
+        {
+          "id": "bi-1",
+          "materialId": "mat-1",
+          "materialCode": "RM-ABS-01",
+          "materialName": "Food-Grade ABS Resin",
+          "unit": "kg",
+          "quantityPerUnit": 0.018,
+          "wastagePercent": 3
+        },
+        {
+          "id": "bi-2",
+          "materialId": "mat-3",
+          "materialCode": "RM-MB-RED",
+          "materialName": "Masterbatch Pigment (Toy Red)",
+          "unit": "kg",
+          "quantityPerUnit": 0.002,
+          "wastagePercent": 2
+        },
+        {
+          "id": "bi-3",
+          "materialId": "mat-4",
+          "materialCode": "RM-MB-YLW",
+          "materialName": "Masterbatch Pigment (Solar Yellow)",
+          "unit": "kg",
+          "quantityPerUnit": 0.001,
+          "wastagePercent": 2
+        },
+        {
+          "id": "bi-4",
+          "materialId": "mat-5",
+          "materialCode": "RM-INK-NT",
+          "materialName": "Non-Toxic Pad Printing Ink Set",
+          "unit": "kg",
+          "quantityPerUnit": 0.0006,
+          "wastagePercent": 5
+        }
+      ]
+    },
+    {
+      "id": "bom-2",
+      "productId": "prod-2",
+      "productName": "Kinder Joy Toy ABC",
+      "version": "BOM-ABC-v1.3",
+      "effectiveDate": "2026-09-15",
+      "items": [
+        {
+          "id": "bi-5",
+          "materialId": "mat-2",
+          "materialCode": "RM-PP-02",
+          "materialName": "Polypropylene Homopolymer",
+          "unit": "kg",
+          "quantityPerUnit": 0.014,
+          "wastagePercent": 2.5
+        },
+        {
+          "id": "bi-6",
+          "materialId": "mat-5",
+          "materialCode": "RM-INK-NT",
+          "materialName": "Non-Toxic Pad Printing Ink Set",
+          "unit": "kg",
+          "quantityPerUnit": 0.0004,
+          "wastagePercent": 4
+        }
+      ]
+    },
+    {
+      "id": "bom-3",
+      "productId": "prod-3",
+      "productName": "Kinder Joy Toy DEF",
+      "version": "BOM-DEF-v2.0",
+      "effectiveDate": "2026-10-12",
+      "items": [
+        {
+          "id": "bi-7",
+          "materialId": "mat-1",
+          "materialCode": "RM-ABS-01",
+          "materialName": "Food-Grade ABS Resin",
+          "unit": "kg",
+          "quantityPerUnit": 0.021,
+          "wastagePercent": 3
+        },
+        {
+          "id": "bi-8",
+          "materialId": "mat-4",
+          "materialCode": "RM-MB-YLW",
+          "materialName": "Masterbatch Pigment (Solar Yellow)",
+          "unit": "kg",
+          "quantityPerUnit": 0.002,
+          "wastagePercent": 2
+        },
+        {
+          "id": "bi-9",
+          "materialId": "mat-5",
+          "materialCode": "RM-INK-NT",
+          "materialName": "Non-Toxic Pad Printing Ink Set",
+          "unit": "kg",
+          "quantityPerUnit": 0.0005,
+          "wastagePercent": 5
+        }
+      ]
+    }
+  ],
+  "supplierLots": [
+    {
+      "id": "lot-1",
+      "lotNumber": "LOT-ABS-2612-A",
+      "materialId": "mat-1",
+      "materialName": "Food-Grade ABS Resin",
+      "supplierId": "sup-1",
+      "supplierName": "Polymers India Corp",
+      "procurementOrderId": "pr-1",
+      "receivedQuantity": 4000,
+      "remainingQuantity": 3200,
+      "inspectionStatus": "Passed",
+      "storageLocation": "RM-Zone-A / Rack 02",
+      "receivedDate": "2026-12-10",
+      "receivedBy": "Vikram Kulkarni",
+      "documentRef": "COA-POL-9914"
+    },
+    {
+      "id": "lot-2",
+      "lotNumber": "LOT-PP-2612-B",
+      "materialId": "mat-2",
+      "materialName": "Polypropylene Homopolymer",
+      "supplierId": "sup-1",
+      "supplierName": "Polymers India Corp",
+      "procurementOrderId": "pr-2",
+      "receivedQuantity": 3500,
+      "remainingQuantity": 2950,
+      "inspectionStatus": "Passed",
+      "storageLocation": "RM-Zone-A / Rack 04",
+      "receivedDate": "2026-12-12",
+      "receivedBy": "Vikram Kulkarni",
+      "documentRef": "COA-POL-9940"
+    },
+    {
+      "id": "lot-3",
+      "lotNumber": "LOT-INK-2612-C",
+      "materialId": "mat-5",
+      "materialName": "Non-Toxic Pad Printing Ink Set",
+      "supplierId": "sup-2",
+      "supplierName": "ChromaSafe Inks Ltd",
+      "procurementOrderId": "pr-3",
+      "receivedQuantity": 200,
+      "remainingQuantity": 120,
+      "inspectionStatus": "Passed",
+      "storageLocation": "RM-Chem-B / Cabinet 01",
+      "receivedDate": "2026-12-14",
+      "receivedBy": "Vikram Kulkarni",
+      "documentRef": "MSDS-CS-402"
+    },
+    {
+      "id": "lot-4",
+      "lotNumber": "LOT-RED-2612-D",
+      "materialId": "mat-3",
+      "materialName": "Masterbatch Pigment (Toy Red)",
+      "supplierId": "sup-3",
+      "supplierName": "EuroColor Masterbatch",
+      "procurementOrderId": "pr-4",
+      "receivedQuantity": 250,
+      "remainingQuantity": 210,
+      "inspectionStatus": "Passed",
+      "storageLocation": "RM-Pigment-C / Rack 01",
+      "receivedDate": "2026-12-15",
+      "receivedBy": "Vikram Kulkarni",
+      "documentRef": "COA-EC-1108"
+    }
+  ],
+  "procurementOrders": [
+    {
+      "id": "pr-1",
+      "orderNumber": "PO-RM-2026-101",
+      "supplierId": "sup-1",
+      "supplierName": "Polymers India Corp",
+      "materialId": "mat-1",
+      "materialName": "Food-Grade ABS Resin",
+      "unit": "kg",
+      "orderedQuantity": 4000,
+      "receivedQuantity": 4000,
+      "pendingQuantity": 0,
+      "expectedDeliveryDate": "2026-12-10",
+      "status": "Received",
+      "linkedPlanCode": "PLAN-2026-001",
+      "remarks": "Quarterly ABS resin replenishment.",
+      "createdBy": "Priya Nair",
+      "createdAt": "2026-12-03T09:00:00Z",
+      "updatedAt": "2026-12-10T11:30:00Z"
+    },
+    {
+      "id": "pr-2",
+      "orderNumber": "PO-RM-2026-102",
+      "supplierId": "sup-1",
+      "supplierName": "Polymers India Corp",
+      "materialId": "mat-2",
+      "materialName": "Polypropylene Homopolymer",
+      "unit": "kg",
+      "orderedQuantity": 3500,
+      "receivedQuantity": 3500,
+      "pendingQuantity": 0,
+      "expectedDeliveryDate": "2026-12-12",
+      "status": "Received",
+      "linkedPlanCode": "PLAN-2026-002",
+      "remarks": "Direct molded figurines stock.",
+      "createdBy": "Priya Nair",
+      "createdAt": "2026-12-05T10:15:00Z",
+      "updatedAt": "2026-12-12T15:00:00Z"
+    },
+    {
+      "id": "pr-3",
+      "orderNumber": "PO-RM-2026-103",
+      "supplierId": "sup-2",
+      "supplierName": "ChromaSafe Inks Ltd",
+      "materialId": "mat-5",
+      "materialName": "Non-Toxic Pad Printing Ink Set",
+      "unit": "kg",
+      "orderedQuantity": 300,
+      "receivedQuantity": 0,
+      "pendingQuantity": 300,
+      "expectedDeliveryDate": "2026-12-28",
+      "status": "Ordered",
+      "remarks": "Urgent top-up for low stock printing ink.",
+      "createdBy": "Priya Nair",
+      "createdAt": "2026-12-20T08:45:00Z",
+      "updatedAt": "2026-12-20T09:00:00Z"
+    },
+    {
+      "id": "pr-4",
+      "orderNumber": "PO-RM-2026-104",
+      "supplierId": "sup-3",
+      "supplierName": "EuroColor Masterbatch",
+      "materialId": "mat-3",
+      "materialName": "Masterbatch Pigment (Toy Red)",
+      "unit": "kg",
+      "orderedQuantity": 500,
+      "receivedQuantity": 0,
+      "pendingQuantity": 500,
+      "expectedDeliveryDate": "2026-12-30",
+      "status": "Requisition",
+      "linkedPlanCode": "PLAN-2026-001",
+      "remarks": "Replenish red pigment below minimum threshold.",
+      "createdBy": "Priya Nair",
+      "createdAt": "2026-12-21T14:20:00Z",
+      "updatedAt": "2026-12-21T14:20:00Z"
+    }
+  ],
+  "inventoryTransactions": [
+    {
+      "id": "tx-1",
+      "timestamp": "2026-12-10T11:30:00Z",
+      "type": "Receipt",
+      "materialId": "mat-1",
+      "materialCode": "RM-ABS-01",
+      "materialName": "Food-Grade ABS Resin",
+      "quantityDelta": 4000,
+      "balanceAfter": 6600,
+      "lotNumber": "LOT-ABS-2612-A",
+      "reference": "PO-RM-2026-101",
+      "actor": "Vikram Kulkarni",
+      "notes": "Incoming QC passed (COA-POL-9914)."
+    },
+    {
+      "id": "tx-2",
+      "timestamp": "2026-12-12T15:00:00Z",
+      "type": "Receipt",
+      "materialId": "mat-2",
+      "materialCode": "RM-PP-02",
+      "materialName": "Polypropylene Homopolymer",
+      "quantityDelta": 3500,
+      "balanceAfter": 5450,
+      "lotNumber": "LOT-PP-2612-B",
+      "reference": "PO-RM-2026-102",
+      "actor": "Vikram Kulkarni",
+      "notes": "Verified seal and lot documentation."
+    },
+    {
+      "id": "tx-3",
+      "timestamp": "2026-12-16T08:15:00Z",
+      "type": "Consumption",
+      "materialId": "mat-1",
+      "materialCode": "RM-ABS-01",
+      "materialName": "Food-Grade ABS Resin",
+      "quantityDelta": -800,
+      "balanceAfter": 5800,
+      "lotNumber": "LOT-ABS-2612-A",
+      "reference": "BATCH-001",
+      "actor": "Amit Deshmukh",
+      "notes": "Issued to Injection Line INJ-01 for Molding."
+    },
+    {
+      "id": "tx-4",
+      "timestamp": "2026-12-17T09:40:00Z",
+      "type": "Consumption",
+      "materialId": "mat-2",
+      "materialCode": "RM-PP-02",
+      "materialName": "Polypropylene Homopolymer",
+      "quantityDelta": -500,
+      "balanceAfter": 4950,
+      "lotNumber": "LOT-PP-2612-B",
+      "reference": "BATCH-013",
+      "actor": "Amit Deshmukh",
+      "notes": "Issued for Direct Finished Figurine Molding."
+    },
+    {
+      "id": "tx-5",
+      "timestamp": "2026-12-21T16:10:00Z",
+      "type": "Consumption",
+      "materialId": "mat-5",
+      "materialCode": "RM-INK-NT",
+      "materialName": "Non-Toxic Pad Printing Ink Set",
+      "quantityDelta": -70,
+      "balanceAfter": 180,
+      "lotNumber": "LOT-INK-2612-C",
+      "reference": "BATCH-014",
+      "actor": "Rahul Sharma",
+      "notes": "Consumed on Tampoprint 4-Color Pad Printer."
+    }
+  ],
+  "purchaseOrders": [
+    {
+      "id": "po-1",
+      "poNumber": "FR-2026-001",
+      "customerId": "cust-1",
+      "customerName": "Ferrero Rocher",
+      "customerReference": "FERR-PO-88102",
+      "poDate": "2026-12-01",
+      "deliveryDate": "2027-01-30",
+      "status": "Approved",
+      "remarks": "Priority Q1 launch series. Maintain ultrasonic weld logs.",
+      "documentName": "FR-2026-001_Specification.pdf",
+      "items": [
+        {
+          "id": "poi-1",
+          "productId": "prod-1",
+          "productName": "Kinder Joy Toy XYZ",
+          "productVariant": "Turbo Racer (Red/Yellow)",
+          "productType": "assembly",
+          "quantity": 10000,
+          "unit": "pcs",
+          "specifications": "Ultrasonic weld pull strength >= 45N.",
+          "plannedQuantity": 10000
+        }
+      ],
+      "createdBy": "Gaurav Birari",
+      "createdAt": "2026-12-01T09:00:00Z",
+      "updatedAt": "2026-12-22T14:00:00Z",
+      "version": 2
+    },
+    {
+      "id": "po-2",
+      "poNumber": "FR-2026-002",
+      "customerId": "cust-1",
+      "customerName": "Ferrero Rocher",
+      "customerReference": "FERR-PO-88115",
+      "poDate": "2026-12-04",
+      "deliveryDate": "2027-02-05",
+      "status": "Planning",
+      "remarks": "Direct finished figurine batch — skip Pre-Assembly & Welding.",
+      "documentName": "FR-2026-002_Drawings.pdf",
+      "items": [
+        {
+          "id": "poi-2",
+          "productId": "prod-2",
+          "productName": "Kinder Joy Toy ABC",
+          "productVariant": "Pocket Figurine (Blue)",
+          "productType": "direct",
+          "quantity": 5000,
+          "unit": "pcs",
+          "specifications": "Direct Molding to Printing line.",
+          "plannedQuantity": 5000
+        }
+      ],
+      "createdBy": "Gaurav Birari",
+      "createdAt": "2026-12-04T10:30:00Z",
+      "updatedAt": "2026-12-18T11:00:00Z",
+      "version": 1
+    },
+    {
+      "id": "po-3",
+      "poNumber": "FR-2026-003",
+      "customerId": "cust-1",
+      "customerName": "Ferrero Rocher",
+      "customerReference": "FERR-PO-88140",
+      "poDate": "2026-12-08",
+      "deliveryDate": "2027-02-10",
+      "status": "Under Review",
+      "remarks": "Requires wing weld fixture validation before run.",
+      "items": [
+        {
+          "id": "poi-3",
+          "productId": "prod-3",
+          "productName": "Kinder Joy Toy DEF",
+          "productVariant": "Mini Jet Flyer",
+          "productType": "assembly",
+          "quantity": 8000,
+          "unit": "pcs",
+          "specifications": "EN-71 drop test mandatory per batch.",
+          "plannedQuantity": 0
+        }
+      ],
+      "createdBy": "Gaurav Birari",
+      "createdAt": "2026-12-08T12:00:00Z",
+      "updatedAt": "2026-12-19T09:15:00Z",
+      "version": 1
+    },
+    {
+      "id": "po-4",
+      "poNumber": "FR-2026-004",
+      "customerId": "cust-1",
+      "customerName": "Ferrero Rocher",
+      "customerReference": "FERR-PO-88156",
+      "poDate": "2026-12-10",
+      "deliveryDate": "2027-02-15",
+      "status": "In Progress",
+      "remarks": "Active line run — Safari series.",
+      "items": [
+        {
+          "id": "poi-4",
+          "productId": "prod-4",
+          "productName": "Kinder Joy Toy GHI",
+          "productVariant": "Safari Animal Set",
+          "productType": "direct",
+          "quantity": 7500,
+          "unit": "pcs",
+          "specifications": "Glossy finish with dual-color eye print.",
+          "plannedQuantity": 7500
+        }
+      ],
+      "createdBy": "Gaurav Birari",
+      "createdAt": "2026-12-10T08:00:00Z",
+      "updatedAt": "2026-12-21T13:20:00Z",
+      "version": 2
+    },
+    {
+      "id": "po-5",
+      "poNumber": "FR-2026-005",
+      "customerId": "cust-2",
+      "customerName": "Ferrero Europe",
+      "customerReference": "FEU-2026-441",
+      "poDate": "2026-12-15",
+      "deliveryDate": "2027-02-18",
+      "status": "Draft",
+      "remarks": "Pending European packaging insert confirmation.",
+      "items": [
+        {
+          "id": "poi-5",
+          "productId": "prod-5",
+          "productName": "Kinder Joy Toy JKL",
+          "productVariant": "Space Shuttle Capsule",
+          "productType": "assembly",
+          "quantity": 6000,
+          "unit": "pcs",
+          "specifications": "Metallic band print, 3-part ultrasonic assembly.",
+          "plannedQuantity": 0
+        }
+      ],
+      "createdBy": "Gaurav Birari",
+      "createdAt": "2026-12-15T15:00:00Z",
+      "updatedAt": "2026-12-15T15:00:00Z",
+      "version": 1
+    },
+    {
+      "id": "po-6",
+      "poNumber": "FR-2026-006",
+      "customerId": "cust-1",
+      "customerName": "Ferrero Rocher",
+      "customerReference": "FERR-PO-87990",
+      "poDate": "2026-11-18",
+      "deliveryDate": "2026-12-22",
+      "status": "Completed",
+      "remarks": "Delivered ahead of schedule.",
+      "items": [
+        {
+          "id": "poi-6",
+          "productId": "prod-1",
+          "productName": "Kinder Joy Toy XYZ",
+          "productVariant": "Turbo Racer (Red/Yellow)",
+          "productType": "assembly",
+          "quantity": 12000,
+          "unit": "pcs",
+          "specifications": "Holiday edition batch.",
+          "plannedQuantity": 12000
+        }
+      ],
+      "createdBy": "Gaurav Birari",
+      "createdAt": "2026-11-18T10:00:00Z",
+      "updatedAt": "2026-12-21T18:00:00Z",
+      "version": 3
+    }
+  ],
+  "productionPlans": [
+    {
+      "id": "plan-1",
+      "planCode": "PLAN-2026-001",
+      "poId": "po-1",
+      "poNumber": "FR-2026-001",
+      "poItemId": "poi-1",
+      "productId": "prod-1",
+      "productName": "Kinder Joy Toy XYZ",
+      "productType": "assembly",
+      "workflowVersion": "WF-ASM-v2.1",
+      "requiredQuantity": 10000,
+      "availableQuantity": 0,
+      "plannedQuantity": 10000,
+      "producedQuantity": 7000,
+      "startDate": "2026-12-16",
+      "expectedCompletionDate": "2027-01-25",
+      "deliveryDate": "2027-01-30",
+      "status": "In Production",
+      "approvedBy": "Gaurav Birari",
+      "createdAt": "2026-12-03T10:00:00Z",
+      "updatedAt": "2026-12-22T14:00:00Z"
+    },
+    {
+      "id": "plan-2",
+      "planCode": "PLAN-2026-002",
+      "poId": "po-2",
+      "poNumber": "FR-2026-002",
+      "poItemId": "poi-2",
+      "productId": "prod-2",
+      "productName": "Kinder Joy Toy ABC",
+      "productType": "direct",
+      "workflowVersion": "WF-DIR-v1.4",
+      "requiredQuantity": 5000,
+      "availableQuantity": 400,
+      "plannedQuantity": 4600,
+      "producedQuantity": 4600,
+      "startDate": "2026-12-12",
+      "expectedCompletionDate": "2026-12-28",
+      "deliveryDate": "2027-02-05",
+      "status": "Completed",
+      "approvedBy": "Amit Deshmukh",
+      "createdAt": "2026-12-06T09:00:00Z",
+      "updatedAt": "2026-12-22T10:15:00Z"
+    },
+    {
+      "id": "plan-3",
+      "planCode": "PLAN-2026-003",
+      "poId": "po-4",
+      "poNumber": "FR-2026-004",
+      "poItemId": "poi-4",
+      "productId": "prod-4",
+      "productName": "Kinder Joy Toy GHI",
+      "productType": "direct",
+      "workflowVersion": "WF-DIR-v1.4",
+      "requiredQuantity": 7500,
+      "availableQuantity": 0,
+      "plannedQuantity": 7500,
+      "producedQuantity": 6900,
+      "startDate": "2026-12-14",
+      "expectedCompletionDate": "2027-01-10",
+      "deliveryDate": "2027-02-15",
+      "status": "In Production",
+      "approvedBy": "Amit Deshmukh",
+      "createdAt": "2026-12-11T11:20:00Z",
+      "updatedAt": "2026-12-22T15:30:00Z"
+    },
+    {
+      "id": "plan-4",
+      "planCode": "PLAN-2026-004",
+      "poId": "po-6",
+      "poNumber": "FR-2026-006",
+      "poItemId": "poi-6",
+      "productId": "prod-1",
+      "productName": "Kinder Joy Toy XYZ",
+      "productType": "assembly",
+      "workflowVersion": "WF-ASM-v2.1",
+      "requiredQuantity": 12000,
+      "availableQuantity": 0,
+      "plannedQuantity": 12000,
+      "producedQuantity": 11850,
+      "startDate": "2026-11-22",
+      "expectedCompletionDate": "2026-12-18",
+      "deliveryDate": "2026-12-22",
+      "status": "Completed",
+      "approvedBy": "Gaurav Birari",
+      "createdAt": "2026-11-20T09:00:00Z",
+      "updatedAt": "2026-12-21T16:00:00Z"
+    }
+  ],
+  "batches": [
+    {
+      "id": "batch-1",
+      "batchCode": "BATCH-001",
+      "planId": "plan-1",
+      "planCode": "PLAN-2026-001",
+      "poId": "po-1",
+      "poNumber": "FR-2026-001",
+      "productId": "prod-1",
+      "productName": "Kinder Joy Toy XYZ",
+      "productType": "assembly",
+      "workflowVersion": "WF-ASM-v2.1",
+      "plannedQuantity": 1000,
+      "actualAcceptedQuantity": 970,
+      "currentStage": "Dispatch",
+      "status": "Rework Required",
+      "supervisor": "Amit Deshmukh",
+      "materialLotNumbers": [
+        "LOT-ABS-2612-A",
+        "LOT-RED-2612-D",
+        "LOT-INK-2612-C"
+      ],
+      "qrId": "KJ-QR-2026-0001",
+      "qualityHold": false,
+      "stageRuns": [
+        {
+          "id": "sr-1-1",
+          "batchId": "batch-1",
+          "stage": "Molding",
+          "sequenceOrder": 1,
+          "department": "Molding",
+          "assignedEmployee": "Amit Deshmukh",
+          "machineName": "Engel Victory 120T Injection",
+          "status": "Completed",
+          "startedAt": "2026-12-16T08:00:00Z",
+          "completedAt": "2026-12-16T14:30:00Z",
+          "inputQuantity": 1000,
+          "acceptedQuantity": 980,
+          "rejectedQuantity": 12,
+          "scrapQuantity": 8,
+          "lossQuantity": 0,
+          "wipQuantity": 0,
+          "parameters": {
+            "barrelTempC": 235,
+            "cycleTimeSec": 18.4,
+            "pressureBar": 112
+          },
+          "checklistCompleted": true,
+          "remarks": "Flash trimming checked on first-article sample.",
+          "version": 2
+        },
+        {
+          "id": "sr-1-2",
+          "batchId": "batch-1",
+          "stage": "Pre-Assembly",
+          "sequenceOrder": 2,
+          "department": "Pre-Assembly",
+          "assignedEmployee": "Suresh Jadhav",
+          "machineName": "Linear Snap-Fit Bench A1",
+          "status": "Completed",
+          "startedAt": "2026-12-17T08:30:00Z",
+          "completedAt": "2026-12-17T13:15:00Z",
+          "inputQuantity": 980,
+          "acceptedQuantity": 980,
+          "rejectedQuantity": 0,
+          "scrapQuantity": 0,
+          "lossQuantity": 0,
+          "wipQuantity": 0,
+          "parameters": {
+            "snapForceN": 24,
+            "operatorShift": "Morning A"
+          },
+          "checklistCompleted": true,
+          "remarks": "All chassis sub-assemblies verified.",
+          "version": 2
+        },
+        {
+          "id": "sr-1-3",
+          "batchId": "batch-1",
+          "stage": "Welding",
+          "sequenceOrder": 3,
+          "department": "Welding",
+          "assignedEmployee": "Kiran Joshi",
+          "machineName": "Branson Ultrasonic Welder U4",
+          "status": "Completed",
+          "startedAt": "2026-12-17T14:00:00Z",
+          "completedAt": "2026-12-17T19:00:00Z",
+          "inputQuantity": 980,
+          "acceptedQuantity": 970,
+          "rejectedQuantity": 7,
+          "scrapQuantity": 3,
+          "lossQuantity": 0,
+          "wipQuantity": 0,
+          "parameters": {
+            "weldEnergyJ": 145,
+            "amplitudePct": 75,
+            "holdTimeMs": 420
+          },
+          "checklistCompleted": true,
+          "remarks": "Minor drift noticed on horn pressure near end of shift.",
+          "version": 2
+        },
+        {
+          "id": "sr-1-4",
+          "batchId": "batch-1",
+          "stage": "Printing",
+          "sequenceOrder": 4,
+          "department": "Printing",
+          "assignedEmployee": "Rahul Sharma",
+          "machineName": "Tampoprint 4-Color Pad Printer",
+          "status": "Completed",
+          "startedAt": "2026-12-18T08:00:00Z",
+          "completedAt": "2026-12-18T12:45:00Z",
+          "inputQuantity": 970,
+          "acceptedQuantity": 970,
+          "rejectedQuantity": 0,
+          "scrapQuantity": 0,
+          "lossQuantity": 0,
+          "wipQuantity": 0,
+          "parameters": {
+            "inkViscositySec": 22,
+            "cureTempC": 60
+          },
+          "checklistCompleted": true,
+          "remarks": "4-color logo & racing stripe aligned within 0.2mm.",
+          "version": 2
+        }
+      ],
+      "createdAt": "2026-12-15T16:00:00Z",
+      "updatedAt": "2026-12-22T12:00:00Z",
+      "version": 4
+    },
+    {
+      "id": "batch-12",
+      "batchCode": "BATCH-012",
+      "planId": "plan-1",
+      "planCode": "PLAN-2026-001",
+      "poId": "po-1",
+      "poNumber": "FR-2026-001",
+      "productId": "prod-1",
+      "productName": "Kinder Joy Toy XYZ",
+      "productType": "assembly",
+      "workflowVersion": "WF-ASM-v2.1",
+      "plannedQuantity": 6000,
+      "actualAcceptedQuantity": 5830,
+      "currentStage": "Welding",
+      "status": "Rework Required",
+      "supervisor": "Kiran Joshi",
+      "materialLotNumbers": [
+        "LOT-ABS-2612-A",
+        "LOT-RED-2612-D"
+      ],
+      "qrId": "KJ-QR-2026-0012",
+      "qualityHold": true,
+      "stageRuns": [
+        {
+          "id": "sr-12-1",
+          "batchId": "batch-12",
+          "stage": "Molding",
+          "sequenceOrder": 1,
+          "department": "Molding",
+          "assignedEmployee": "Amit Deshmukh",
+          "machineName": "Engel Victory 120T Injection",
+          "status": "Completed",
+          "startedAt": "2026-12-18T08:00:00Z",
+          "completedAt": "2026-12-18T18:00:00Z",
+          "inputQuantity": 6000,
+          "acceptedQuantity": 5920,
+          "rejectedQuantity": 50,
+          "scrapQuantity": 30,
+          "lossQuantity": 0,
+          "wipQuantity": 0,
+          "parameters": {
+            "barrelTempC": 236,
+            "cycleTimeSec": 18.2
+          },
+          "checklistCompleted": true,
+          "remarks": "Consistent shot weight across shift.",
+          "version": 2
+        },
+        {
+          "id": "sr-12-2",
+          "batchId": "batch-12",
+          "stage": "Pre-Assembly",
+          "sequenceOrder": 2,
+          "department": "Pre-Assembly",
+          "assignedEmployee": "Suresh Jadhav",
+          "machineName": "Linear Snap-Fit Bench A1",
+          "status": "Completed",
+          "startedAt": "2026-12-19T08:00:00Z",
+          "completedAt": "2026-12-19T16:30:00Z",
+          "inputQuantity": 5920,
+          "acceptedQuantity": 5910,
+          "rejectedQuantity": 10,
+          "scrapQuantity": 0,
+          "lossQuantity": 0,
+          "wipQuantity": 0,
+          "parameters": {
+            "snapForceN": 24
+          },
+          "checklistCompleted": true,
+          "remarks": "10 units pulled for misaligned clips.",
+          "version": 2
+        },
+        {
+          "id": "sr-12-3",
+          "batchId": "batch-12",
+          "stage": "Welding",
+          "sequenceOrder": 3,
+          "department": "Welding",
+          "assignedEmployee": "Kiran Joshi",
+          "machineName": "Branson Ultrasonic Welder U4",
+          "status": "Rework Required",
+          "startedAt": "2026-12-20T08:00:00Z",
+          "completedAt": "2026-12-20T17:00:00Z",
+          "inputQuantity": 5910,
+          "acceptedQuantity": 5830,
+          "rejectedQuantity": 65,
+          "scrapQuantity": 15,
+          "lossQuantity": 0,
+          "wipQuantity": 0,
+          "parameters": {
+            "weldEnergyJ": 138,
+            "amplitudePct": 70
+          },
+          "checklistCompleted": false,
+          "remarks": "Rework approved for 65 weak-weld units; rest progressed to Printing.",
+          "version": 3
+        },
+        {
+          "id": "sr-12-4",
+          "batchId": "batch-12",
+          "stage": "Printing",
+          "sequenceOrder": 4,
+          "department": "Printing",
+          "assignedEmployee": "Rahul Sharma",
+          "machineName": "Tampoprint 4-Color Pad Printer",
+          "status": "In Progress",
+          "startedAt": "2026-12-21T08:00:00Z",
+          "inputQuantity": 5830,
+          "acceptedQuantity": 4200,
+          "rejectedQuantity": 30,
+          "scrapQuantity": 0,
+          "lossQuantity": 0,
+          "wipQuantity": 1600,
+          "parameters": {
+            "inkViscositySec": 21,
+            "cureTempC": 60
+          },
+          "checklistCompleted": false,
+          "remarks": "Printing running smoothly for unaffected approved qty.",
+          "version": 1
+        }
+      ],
+      "createdAt": "2026-12-17T09:00:00Z",
+      "updatedAt": "2026-12-22T15:50:00Z",
+      "version": 3
+    },
+    {
+      "id": "batch-13",
+      "batchCode": "BATCH-013",
+      "planId": "plan-2",
+      "planCode": "PLAN-2026-002",
+      "poId": "po-2",
+      "poNumber": "FR-2026-002",
+      "productId": "prod-2",
+      "productName": "Kinder Joy Toy ABC",
+      "productType": "direct",
+      "workflowVersion": "WF-DIR-v1.4",
+      "plannedQuantity": 4600,
+      "actualAcceptedQuantity": 4540,
+      "currentStage": "Storage",
+      "status": "Completed",
+      "supervisor": "Amit Deshmukh",
+      "materialLotNumbers": [
+        "LOT-PP-2612-B",
+        "LOT-INK-2612-C"
+      ],
+      "qrId": "KJ-QR-2026-0013",
+      "qualityHold": false,
+      "stageRuns": [
+        {
+          "id": "sr-13-1",
+          "batchId": "batch-13",
+          "stage": "Molding",
+          "sequenceOrder": 1,
+          "department": "Molding",
+          "assignedEmployee": "Amit Deshmukh",
+          "machineName": "Arburg Allrounder 90T",
+          "status": "Completed",
+          "startedAt": "2026-12-17T09:00:00Z",
+          "completedAt": "2026-12-18T14:00:00Z",
+          "inputQuantity": 4600,
+          "acceptedQuantity": 4560,
+          "rejectedQuantity": 25,
+          "scrapQuantity": 15,
+          "lossQuantity": 0,
+          "wipQuantity": 0,
+          "parameters": {
+            "barrelTempC": 215,
+            "cycleTimeSec": 14.5
+          },
+          "checklistCompleted": true,
+          "remarks": "Direct finished molding — skips Pre-Assembly & Welding.",
+          "version": 2
+        },
+        {
+          "id": "sr-13-2",
+          "batchId": "batch-13",
+          "stage": "Printing",
+          "sequenceOrder": 2,
+          "department": "Printing",
+          "assignedEmployee": "Rahul Sharma",
+          "machineName": "Comec Precision Pad Press",
+          "status": "Completed",
+          "startedAt": "2026-12-19T08:00:00Z",
+          "completedAt": "2026-12-20T15:30:00Z",
+          "inputQuantity": 4560,
+          "acceptedQuantity": 4540,
+          "rejectedQuantity": 20,
+          "scrapQuantity": 0,
+          "lossQuantity": 0,
+          "wipQuantity": 0,
+          "parameters": {
+            "inkViscositySec": 20,
+            "cureTempC": 58
+          },
+          "checklistCompleted": true,
+          "remarks": "Crisp blue-and-white print registration.",
+          "version": 2
+        }
+      ],
+      "createdAt": "2026-12-16T11:00:00Z",
+      "updatedAt": "2026-12-22T16:08:00Z",
+      "version": 3
+    },
+    {
+      "id": "batch-14",
+      "batchCode": "BATCH-014",
+      "planId": "plan-3",
+      "planCode": "PLAN-2026-003",
+      "poId": "po-4",
+      "poNumber": "FR-2026-004",
+      "productId": "prod-4",
+      "productName": "Kinder Joy Toy GHI",
+      "productType": "direct",
+      "workflowVersion": "WF-DIR-v1.4",
+      "plannedQuantity": 7500,
+      "actualAcceptedQuantity": 7360,
+      "currentStage": "In-Process QC",
+      "status": "In Progress",
+      "supervisor": "Rahul Sharma",
+      "materialLotNumbers": [
+        "LOT-PP-2612-B",
+        "LOT-INK-2612-C"
+      ],
+      "qrId": "KJ-QR-2026-0014",
+      "qualityHold": false,
+      "stageRuns": [
+        {
+          "id": "sr-14-1",
+          "batchId": "batch-14",
+          "stage": "Molding",
+          "sequenceOrder": 1,
+          "department": "Molding",
+          "assignedEmployee": "Amit Deshmukh",
+          "machineName": "Arburg Allrounder 90T",
+          "status": "Completed",
+          "startedAt": "2026-12-19T08:00:00Z",
+          "completedAt": "2026-12-20T18:00:00Z",
+          "inputQuantity": 7500,
+          "acceptedQuantity": 7420,
+          "rejectedQuantity": 50,
+          "scrapQuantity": 30,
+          "lossQuantity": 0,
+          "wipQuantity": 0,
+          "parameters": {
+            "barrelTempC": 218,
+            "cycleTimeSec": 15.1
+          },
+          "checklistCompleted": true,
+          "remarks": "Clean mold ejection, zero short-shots.",
+          "version": 2
+        },
+        {
+          "id": "sr-14-2",
+          "batchId": "batch-14",
+          "stage": "Printing",
+          "sequenceOrder": 2,
+          "department": "Printing",
+          "assignedEmployee": "Rahul Sharma",
+          "machineName": "Tampoprint 4-Color Pad Printer",
+          "status": "Completed",
+          "startedAt": "2026-12-21T08:00:00Z",
+          "completedAt": "2026-12-22T16:12:00Z",
+          "inputQuantity": 7420,
+          "acceptedQuantity": 7360,
+          "rejectedQuantity": 45,
+          "scrapQuantity": 15,
+          "lossQuantity": 0,
+          "wipQuantity": 0,
+          "parameters": {
+            "inkViscositySec": 21.5,
+            "cureTempC": 62
+          },
+          "checklistCompleted": true,
+          "remarks": "Completed on schedule; forwarded to In-Process QC.",
+          "version": 2
+        }
+      ],
+      "createdAt": "2026-12-18T14:00:00Z",
+      "updatedAt": "2026-12-22T16:12:00Z",
+      "version": 3
+    },
+    {
+      "id": "batch-15",
+      "batchCode": "BATCH-015",
+      "planId": "plan-4",
+      "planCode": "PLAN-2026-004",
+      "poId": "po-6",
+      "poNumber": "FR-2026-006",
+      "productId": "prod-1",
+      "productName": "Kinder Joy Toy XYZ",
+      "productType": "assembly",
+      "workflowVersion": "WF-ASM-v2.1",
+      "plannedQuantity": 12000,
+      "actualAcceptedQuantity": 11850,
+      "currentStage": "Dispatch",
+      "status": "Closed",
+      "supervisor": "Amit Deshmukh",
+      "materialLotNumbers": [
+        "LOT-ABS-2612-A",
+        "LOT-RED-2612-D",
+        "LOT-INK-2612-C"
+      ],
+      "qrId": "KJ-QR-2026-0015",
+      "qualityHold": false,
+      "stageRuns": [
+        {
+          "id": "sr-15-1",
+          "batchId": "batch-15",
+          "stage": "Molding",
+          "sequenceOrder": 1,
+          "department": "Molding",
+          "assignedEmployee": "Amit Deshmukh",
+          "machineName": "Engel Victory 120T Injection",
+          "status": "Completed",
+          "startedAt": "2026-11-24T08:00:00Z",
+          "completedAt": "2026-11-28T17:00:00Z",
+          "inputQuantity": 12000,
+          "acceptedQuantity": 11940,
+          "rejectedQuantity": 40,
+          "scrapQuantity": 20,
+          "lossQuantity": 0,
+          "wipQuantity": 0,
+          "parameters": {
+            "barrelTempC": 235
+          },
+          "checklistCompleted": true,
+          "remarks": "Nominal run.",
+          "version": 2
+        },
+        {
+          "id": "sr-15-2",
+          "batchId": "batch-15",
+          "stage": "Pre-Assembly",
+          "sequenceOrder": 2,
+          "department": "Pre-Assembly",
+          "assignedEmployee": "Suresh Jadhav",
+          "machineName": "Linear Snap-Fit Bench A1",
+          "status": "Completed",
+          "startedAt": "2026-11-29T08:00:00Z",
+          "completedAt": "2026-12-03T16:00:00Z",
+          "inputQuantity": 11940,
+          "acceptedQuantity": 11920,
+          "rejectedQuantity": 20,
+          "scrapQuantity": 0,
+          "lossQuantity": 0,
+          "wipQuantity": 0,
+          "parameters": {
+            "snapForceN": 25
+          },
+          "checklistCompleted": true,
+          "remarks": "Verified fit.",
+          "version": 2
+        },
+        {
+          "id": "sr-15-3",
+          "batchId": "batch-15",
+          "stage": "Welding",
+          "sequenceOrder": 3,
+          "department": "Welding",
+          "assignedEmployee": "Kiran Joshi",
+          "machineName": "Branson Ultrasonic Welder U4",
+          "status": "Completed",
+          "startedAt": "2026-12-04T08:00:00Z",
+          "completedAt": "2026-12-08T17:00:00Z",
+          "inputQuantity": 11920,
+          "acceptedQuantity": 11880,
+          "rejectedQuantity": 30,
+          "scrapQuantity": 10,
+          "lossQuantity": 0,
+          "wipQuantity": 0,
+          "parameters": {
+            "weldEnergyJ": 146
+          },
+          "checklistCompleted": true,
+          "remarks": "Passed destructive pull-test audit.",
+          "version": 2
+        },
+        {
+          "id": "sr-15-4",
+          "batchId": "batch-15",
+          "stage": "Printing",
+          "sequenceOrder": 4,
+          "department": "Printing",
+          "assignedEmployee": "Rahul Sharma",
+          "machineName": "Tampoprint 4-Color Pad Printer",
+          "status": "Completed",
+          "startedAt": "2026-12-09T08:00:00Z",
+          "completedAt": "2026-12-12T15:00:00Z",
+          "inputQuantity": 11880,
+          "acceptedQuantity": 11850,
+          "rejectedQuantity": 20,
+          "scrapQuantity": 10,
+          "lossQuantity": 0,
+          "wipQuantity": 0,
+          "parameters": {
+            "inkViscositySec": 21
+          },
+          "checklistCompleted": true,
+          "remarks": "Passed final rub test.",
+          "version": 2
+        }
+      ],
+      "createdAt": "2026-11-22T10:00:00Z",
+      "updatedAt": "2026-12-21T16:30:00Z",
+      "version": 4
+    }
+  ],
+  "qrCodes": [
+    {
+      "id": "qr-1",
+      "qrId": "KJ-QR-2026-0001",
+      "opaqueToken": "kj_tok_8f3a9c12e4b0",
+      "batchId": "batch-1",
+      "batchCode": "BATCH-001",
+      "generatedAt": "2026-12-15T16:05:00Z",
+      "generatedBy": "Amit Deshmukh",
+      "printStatus": "Printed",
+      "active": true,
+      "reprintHistory": [],
+      "scanLogs": [
+        {
+          "scannedAt": "2026-12-16T08:00:00Z",
+          "scannedBy": "Amit Deshmukh",
+          "stage": "Molding",
+          "action": "Stage Started"
+        },
+        {
+          "scannedAt": "2026-12-17T14:00:00Z",
+          "scannedBy": "Kiran Joshi",
+          "stage": "Welding",
+          "action": "Stage Started"
+        },
+        {
+          "scannedAt": "2026-12-18T12:45:00Z",
+          "scannedBy": "Rahul Sharma",
+          "stage": "Printing",
+          "action": "Stage Completed"
+        }
+      ]
+    },
+    {
+      "id": "qr-12",
+      "qrId": "KJ-QR-2026-0012",
+      "opaqueToken": "kj_tok_4b7d2e99a1c5",
+      "batchId": "batch-12",
+      "batchCode": "BATCH-012",
+      "generatedAt": "2026-12-17T09:10:00Z",
+      "generatedBy": "Amit Deshmukh",
+      "printStatus": "Reprinted",
+      "active": true,
+      "reprintHistory": [
+        {
+          "reprintedAt": "2026-12-20T10:15:00Z",
+          "reprintedBy": "Kiran Joshi",
+          "reason": "Outer tote label smudged near ultrasonic station."
+        }
+      ],
+      "scanLogs": [
+        {
+          "scannedAt": "2026-12-18T08:00:00Z",
+          "scannedBy": "Amit Deshmukh",
+          "stage": "Molding",
+          "action": "Stage Started"
+        },
+        {
+          "scannedAt": "2026-12-20T08:00:00Z",
+          "scannedBy": "Kiran Joshi",
+          "stage": "Welding",
+          "action": "Rework Flagged"
+        }
+      ]
+    },
+    {
+      "id": "qr-13",
+      "qrId": "KJ-QR-2026-0013",
+      "opaqueToken": "kj_tok_7c2e5a88d3f0",
+      "batchId": "batch-13",
+      "batchCode": "BATCH-013",
+      "generatedAt": "2026-12-16T11:05:00Z",
+      "generatedBy": "Amit Deshmukh",
+      "printStatus": "Printed",
+      "active": true,
+      "reprintHistory": [],
+      "scanLogs": [
+        {
+          "scannedAt": "2026-12-17T09:00:00Z",
+          "scannedBy": "Amit Deshmukh",
+          "stage": "Molding",
+          "action": "Stage Started"
+        },
+        {
+          "scannedAt": "2026-12-20T15:30:00Z",
+          "scannedBy": "Rahul Sharma",
+          "stage": "Printing",
+          "action": "Stage Completed"
+        }
+      ]
+    },
+    {
+      "id": "qr-14",
+      "qrId": "KJ-QR-2026-0014",
+      "opaqueToken": "kj_tok_9a1f6c40b2e8",
+      "batchId": "batch-14",
+      "batchCode": "BATCH-014",
+      "generatedAt": "2026-12-18T14:05:00Z",
+      "generatedBy": "Rahul Sharma",
+      "printStatus": "Printed",
+      "active": true,
+      "reprintHistory": [],
+      "scanLogs": [
+        {
+          "scannedAt": "2026-12-22T16:12:00Z",
+          "scannedBy": "Rahul Sharma",
+          "stage": "Printing",
+          "action": "Stage Completed"
+        }
+      ]
+    },
+    {
+      "id": "qr-15",
+      "qrId": "KJ-QR-2026-0015",
+      "opaqueToken": "kj_tok_3e5b7d11c9a4",
+      "batchId": "batch-15",
+      "batchCode": "BATCH-015",
+      "generatedAt": "2026-11-22T10:05:00Z",
+      "generatedBy": "Amit Deshmukh",
+      "printStatus": "Printed",
+      "active": true,
+      "reprintHistory": [],
+      "scanLogs": [
+        {
+          "scannedAt": "2026-12-15T14:00:00Z",
+          "scannedBy": "Rohan Mehta",
+          "stage": "Dispatch",
+          "action": "Verified at Gate"
+        }
+      ]
+    }
+  ],
+  "defects": [
+    {
+      "id": "def-1",
+      "code": "DEF-WLD",
+      "name": "Improper Welding",
+      "defaultStage": "Welding",
+      "description": "Weak ultrasonic seam or cracked joint under pull test.",
+      "active": true
+    },
+    {
+      "id": "def-2",
+      "code": "DEF-MLD",
+      "name": "Molding Defect",
+      "defaultStage": "Molding",
+      "description": "Flash, sink mark, short shot, or warp from injection mold.",
+      "active": true
+    },
+    {
+      "id": "def-3",
+      "code": "DEF-PRT",
+      "name": "Printing Defect",
+      "defaultStage": "Printing",
+      "description": "Smudged ink, misalignment, or poor adhesion in rub test.",
+      "active": true
+    },
+    {
+      "id": "def-4",
+      "code": "DEF-ASM",
+      "name": "Assembly Issue",
+      "defaultStage": "Pre-Assembly",
+      "description": "Loose snap-fit or missing sub-component.",
+      "active": true
+    },
+    {
+      "id": "def-5",
+      "code": "DEF-DIM",
+      "name": "Dimensional Mismatch",
+      "defaultStage": "Molding",
+      "description": "Out-of-tolerance cavity measurement.",
+      "active": true
+    },
+    {
+      "id": "def-6",
+      "code": "DEF-MAT",
+      "name": "Material Defect",
+      "defaultStage": "Unknown",
+      "description": "Resin discoloration or brittle raw lot.",
+      "active": true
+    },
+    {
+      "id": "def-7",
+      "code": "DEF-PKG",
+      "name": "Packaging Issue",
+      "defaultStage": "Unknown",
+      "description": "Scuffed outer carton or moisture seal issue.",
+      "active": true
+    }
+  ],
+  "qualityInspections": [
+    {
+      "id": "qc-1",
+      "inspectionCode": "QC-IP-2026-101",
+      "type": "In-Process QC",
+      "batchId": "batch-1",
+      "batchCode": "BATCH-001",
+      "productName": "Kinder Joy Toy XYZ",
+      "stage": "Printing",
+      "inputQuantity": 970,
+      "acceptedQuantity": 970,
+      "rejectedQuantity": 0,
+      "checklistPassed": true,
+      "inspector": "Meera Sawant",
+      "inspectionDate": "2026-12-18",
+      "result": "Passed",
+      "remarks": "Visual & rub test clear for dispatch staging."
+    },
+    {
+      "id": "qc-2",
+      "inspectionCode": "QC-IP-2026-102",
+      "type": "In-Process QC",
+      "batchId": "batch-13",
+      "batchCode": "BATCH-013",
+      "productName": "Kinder Joy Toy ABC",
+      "stage": "Printing",
+      "inputQuantity": 4540,
+      "acceptedQuantity": 4540,
+      "rejectedQuantity": 0,
+      "checklistPassed": true,
+      "inspector": "Sneha Patil",
+      "inspectionDate": "2026-12-22",
+      "result": "Passed",
+      "remarks": "Zero printing smudges detected across 200-pc AQL sample."
+    },
+    {
+      "id": "qc-3",
+      "inspectionCode": "QC-IP-2026-103",
+      "type": "In-Process QC",
+      "batchId": "batch-12",
+      "batchCode": "BATCH-012",
+      "productName": "Kinder Joy Toy XYZ",
+      "stage": "Welding",
+      "inputQuantity": 5910,
+      "acceptedQuantity": 5830,
+      "rejectedQuantity": 65,
+      "defectCategory": "Improper Welding",
+      "checklistPassed": false,
+      "inspector": "Meera Sawant",
+      "inspectionDate": "2026-12-20",
+      "result": "Rejected",
+      "remarks": "65 units failed 45N ultrasonic seam pull test; routed to NCR & Rework."
+    },
+    {
+      "id": "qc-4",
+      "inspectionCode": "QC-FN-2026-088",
+      "type": "Final QC",
+      "batchId": "batch-15",
+      "batchCode": "BATCH-015",
+      "productName": "Kinder Joy Toy XYZ",
+      "stage": "Storage",
+      "inputQuantity": 11850,
+      "acceptedQuantity": 11850,
+      "rejectedQuantity": 0,
+      "checklistPassed": true,
+      "inspector": "Sneha Patil",
+      "inspectionDate": "2026-12-14",
+      "result": "Passed",
+      "remarks": "Approved for Ferrero Rocher holiday dispatch."
+    },
+    {
+      "id": "qc-5",
+      "inspectionCode": "QC-FN-2026-089",
+      "type": "Final QC",
+      "batchId": "batch-1",
+      "batchCode": "BATCH-001",
+      "productName": "Kinder Joy Toy XYZ",
+      "stage": "Storage",
+      "inputQuantity": 970,
+      "acceptedQuantity": 970,
+      "rejectedQuantity": 0,
+      "checklistPassed": true,
+      "inspector": "Sneha Patil",
+      "inspectionDate": "2026-12-19",
+      "result": "Passed",
+      "remarks": "Cleared for dispatch #DISP-005."
+    }
+  ],
+  "ncrs": [
+    {
+      "id": "ncr-1",
+      "ncrNumber": "NCR-2026-001",
+      "batchId": "batch-1",
+      "batchCode": "BATCH-001",
+      "productName": "Kinder Joy Toy XYZ",
+      "defectiveQuantity": 70,
+      "defectCategory": "Improper Welding",
+      "defectDescription": "Ferrero customer QC detected 70 units with seam separation under drop testing.",
+      "detectionStage": "Customer QC",
+      "detectedBy": "Elena Conti (Ferrero)",
+      "detectedAt": "2026-12-21T11:30:00Z",
+      "originatingStage": "Welding",
+      "rootCause": "Horn pressure drifted down during end-of-shift ultrasonic cycle on Branson U4.",
+      "severity": "High",
+      "status": "Rework Ordered",
+      "correctiveAction": "Route only the 70 affected units to Welding rework at 148J energy; recalibrate U4 horn pressure.",
+      "approvedBy": "Sneha Patil",
+      "customerReportRef": "CQR-2026-001"
+    },
+    {
+      "id": "ncr-2",
+      "ncrNumber": "NCR-2026-002",
+      "batchId": "batch-12",
+      "batchCode": "BATCH-012",
+      "productName": "Kinder Joy Toy XYZ",
+      "defectiveQuantity": 65,
+      "defectCategory": "Improper Welding",
+      "defectDescription": "In-Process QC pull test flagged weak rear chassis seams.",
+      "detectionStage": "In-Process QC",
+      "detectedBy": "Meera Sawant",
+      "detectedAt": "2026-12-20T17:15:00Z",
+      "originatingStage": "Welding",
+      "rootCause": "Amplitude setpoint set to 70% instead of 75% specification.",
+      "severity": "Medium",
+      "status": "Rework Ordered",
+      "correctiveAction": "Re-weld 65 affected units at 75% amplitude / 145J and perform 100% pull check.",
+      "approvedBy": "Sneha Patil"
+    }
+  ],
+  "reworkOrders": [
+    {
+      "id": "rw-1",
+      "reworkCode": "RW-2026-001",
+      "cycleNumber": 1,
+      "originalBatchId": "batch-1",
+      "originalBatchCode": "BATCH-001",
+      "productName": "Kinder Joy Toy XYZ",
+      "ncrId": "ncr-1",
+      "ncrNumber": "NCR-2026-001",
+      "affectedQuantity": 70,
+      "defectName": "Improper Welding",
+      "originatingStage": "Welding",
+      "reworkRoute": [
+        "Welding",
+        "Printing"
+      ],
+      "assignedDepartment": "Welding",
+      "assignedSupervisor": "Kiran Joshi",
+      "priority": "Urgent",
+      "dueDate": "2026-12-26",
+      "status": "In Progress",
+      "approvedBy": "Sneha Patil",
+      "operations": [
+        {
+          "id": "rwo-1",
+          "stage": "Welding",
+          "assignedEmployee": "Kiran Joshi",
+          "machineName": "Branson Ultrasonic Welder U4",
+          "status": "Completed",
+          "inputQuantity": 70,
+          "acceptedQuantity": 68,
+          "rejectedQuantity": 2,
+          "completedAt": "2026-12-22T12:00:00Z",
+          "remarks": "Re-welded at 148J; 2 cracked housings scrapped separately."
+        },
+        {
+          "id": "rwo-2",
+          "stage": "Printing",
+          "assignedEmployee": "Rahul Sharma",
+          "machineName": "Tampoprint 4-Color Pad Printer",
+          "status": "Pending",
+          "inputQuantity": 68,
+          "acceptedQuantity": 0,
+          "rejectedQuantity": 0,
+          "remarks": "Touch-up inspection after ultrasonic re-weld."
+        },
+        {
+          "id": "rwo-3",
+          "stage": "Re-Inspection",
+          "assignedEmployee": "Sneha Patil",
+          "machineName": "QA Pull Test Rig",
+          "status": "Pending",
+          "inputQuantity": 68,
+          "acceptedQuantity": 0,
+          "rejectedQuantity": 0,
+          "remarks": "Mandatory 100% reinspection before customer release."
+        }
+      ],
+      "createdAt": "2026-12-21T14:00:00Z",
+      "updatedAt": "2026-12-22T12:00:00Z"
+    },
+    {
+      "id": "rw-2",
+      "reworkCode": "RW-2026-002",
+      "cycleNumber": 1,
+      "originalBatchId": "batch-12",
+      "originalBatchCode": "BATCH-012",
+      "productName": "Kinder Joy Toy XYZ",
+      "ncrId": "ncr-2",
+      "ncrNumber": "NCR-2026-002",
+      "affectedQuantity": 65,
+      "defectName": "Improper Welding",
+      "originatingStage": "Welding",
+      "reworkRoute": [
+        "Welding",
+        "Printing"
+      ],
+      "assignedDepartment": "Welding",
+      "assignedSupervisor": "Kiran Joshi",
+      "priority": "High",
+      "dueDate": "2026-12-27",
+      "status": "Approved",
+      "approvedBy": "Sneha Patil",
+      "operations": [
+        {
+          "id": "rwo-4",
+          "stage": "Welding",
+          "assignedEmployee": "Kiran Joshi",
+          "machineName": "Branson Ultrasonic Welder U4",
+          "status": "Pending",
+          "inputQuantity": 65,
+          "acceptedQuantity": 0,
+          "rejectedQuantity": 0,
+          "remarks": "Awaiting recalibration sign-off."
+        },
+        {
+          "id": "rwo-5",
+          "stage": "Re-Inspection",
+          "assignedEmployee": "Meera Sawant",
+          "machineName": "QA Pull Test Rig",
+          "status": "Pending",
+          "inputQuantity": 65,
+          "acceptedQuantity": 0,
+          "rejectedQuantity": 0,
+          "remarks": "100% seam verification required."
+        }
+      ],
+      "createdAt": "2026-12-22T15:50:00Z",
+      "updatedAt": "2026-12-22T15:50:00Z"
+    }
+  ],
+  "warehouses": [
+    {
+      "id": "wh-1",
+      "code": "FG-MAIN",
+      "name": "Finished Goods Warehouse A",
+      "location": "Unit II — North Bay",
+      "racks": [
+        "A-01",
+        "A-02",
+        "A-03",
+        "B-01",
+        "B-02"
+      ]
+    },
+    {
+      "id": "wh-2",
+      "code": "FG-HOLD",
+      "name": "Quality Hold & Quarantine Bay",
+      "location": "Unit II — QA Annex",
+      "racks": [
+        "QH-01",
+        "QH-02"
+      ]
+    }
+  ],
+  "storageRecords": [
+    {
+      "id": "st-1",
+      "warehouseId": "wh-1",
+      "warehouseName": "Finished Goods Warehouse A",
+      "rack": "A-01",
+      "batchId": "batch-13",
+      "batchCode": "BATCH-013",
+      "productName": "Kinder Joy Toy ABC",
+      "quantity": 4540,
+      "dispatchedQuantity": 0,
+      "storedDate": "2026-12-22",
+      "qcEligible": true,
+      "status": "Stored"
+    },
+    {
+      "id": "st-2",
+      "warehouseId": "wh-1",
+      "warehouseName": "Finished Goods Warehouse A",
+      "rack": "A-02",
+      "batchId": "batch-1",
+      "batchCode": "BATCH-001",
+      "productName": "Kinder Joy Toy XYZ",
+      "quantity": 970,
+      "dispatchedQuantity": 970,
+      "storedDate": "2026-12-19",
+      "qcEligible": true,
+      "status": "Fully Dispatched"
+    },
+    {
+      "id": "st-3",
+      "warehouseId": "wh-1",
+      "warehouseName": "Finished Goods Warehouse A",
+      "rack": "B-01",
+      "batchId": "batch-15",
+      "batchCode": "BATCH-015",
+      "productName": "Kinder Joy Toy XYZ",
+      "quantity": 11850,
+      "dispatchedQuantity": 11850,
+      "storedDate": "2026-12-14",
+      "qcEligible": true,
+      "status": "Fully Dispatched"
+    },
+    {
+      "id": "st-4",
+      "warehouseId": "wh-2",
+      "warehouseName": "Quality Hold & Quarantine Bay",
+      "rack": "QH-01",
+      "batchId": "batch-12",
+      "batchCode": "BATCH-012",
+      "productName": "Kinder Joy Toy XYZ",
+      "quantity": 65,
+      "dispatchedQuantity": 0,
+      "storedDate": "2026-12-20",
+      "qcEligible": false,
+      "status": "Quality Hold"
+    }
+  ],
+  "dispatches": [
+    {
+      "id": "disp-1",
+      "dispatchCode": "DISP-005",
+      "poId": "po-1",
+      "poNumber": "FR-2026-001",
+      "batchId": "batch-1",
+      "batchCode": "BATCH-001",
+      "productName": "Kinder Joy Toy XYZ",
+      "customerName": "Ferrero Rocher",
+      "dispatchQuantity": 970,
+      "dispatchDate": "2026-12-20",
+      "transporter": "SafeLine Express Logistics",
+      "vehicleNumber": "MH-12-TR-4481",
+      "deliveryDocument": "DN-2026-005",
+      "invoiceRef": "INV-2026-881",
+      "remarks": "Initial 1,000-unit pilot release; 970 accepted through internal QC.",
+      "status": "Customer Rejected",
+      "authorizedBy": "Rohan Mehta",
+      "createdAt": "2026-12-20T07:30:00Z",
+      "updatedAt": "2026-12-21T11:30:00Z"
+    },
+    {
+      "id": "disp-2",
+      "dispatchCode": "DISP-004",
+      "poId": "po-6",
+      "poNumber": "FR-2026-006",
+      "batchId": "batch-15",
+      "batchCode": "BATCH-015",
+      "productName": "Kinder Joy Toy XYZ",
+      "customerName": "Ferrero Rocher",
+      "dispatchQuantity": 11850,
+      "dispatchDate": "2026-12-16",
+      "transporter": "BlueDart ColdChain Freight",
+      "vehicleNumber": "MH-14-GL-9012",
+      "deliveryDocument": "DN-2026-004",
+      "invoiceRef": "INV-2026-864",
+      "remarks": "Holiday allocation delivered 6 days early.",
+      "status": "Closed",
+      "authorizedBy": "Rohan Mehta",
+      "createdAt": "2026-12-16T06:00:00Z",
+      "updatedAt": "2026-12-21T18:00:00Z"
+    },
+    {
+      "id": "disp-3",
+      "dispatchCode": "DISP-006",
+      "poId": "po-2",
+      "poNumber": "FR-2026-002",
+      "batchId": "batch-13",
+      "batchCode": "BATCH-013",
+      "productName": "Kinder Joy Toy ABC",
+      "customerName": "Ferrero Rocher",
+      "dispatchQuantity": 4540,
+      "dispatchDate": "2026-12-23",
+      "transporter": "SafeLine Express Logistics",
+      "vehicleNumber": "MH-12-PQ-2204",
+      "deliveryDocument": "DN-2026-006",
+      "invoiceRef": "INV-2026-892",
+      "remarks": "Scheduled morning pickup to Baramati plant.",
+      "status": "Ready for Dispatch",
+      "authorizedBy": "Rohan Mehta",
+      "createdAt": "2026-12-22T16:05:00Z",
+      "updatedAt": "2026-12-22T16:05:00Z"
+    }
+  ],
+  "customerReports": [
+    {
+      "id": "cqr-1",
+      "reportCode": "CQR-2026-001",
+      "customerReference": "FERR-QC-2026-771",
+      "dispatchId": "disp-1",
+      "dispatchCode": "DISP-005",
+      "batchId": "batch-1",
+      "batchCode": "BATCH-001",
+      "productName": "Kinder Joy Toy XYZ",
+      "inspectedQuantity": 970,
+      "acceptedQuantity": 900,
+      "rejectedQuantity": 70,
+      "defectCategory": "Improper Welding",
+      "defectDetails": "70 units exhibited chassis seam split during Ferrero incoming drop test.",
+      "customerRemarks": "Accepting 900 compliant units; requesting targeted rework & reinspection on 70 affected units.",
+      "inspectionDate": "2026-12-21",
+      "linkedNcrId": "ncr-1",
+      "linkedNcrNumber": "NCR-2026-001",
+      "status": "Under Rework"
+    }
+  ],
+  "notifications": [
+    {
+      "id": "ntf-1",
+      "title": "Rework Approved for BATCH-012",
+      "message": "Sneha Patil approved Welding rework order RW-2026-002 (65 units).",
+      "type": "warning",
+      "createdAt": "2026-12-22T15:50:00Z",
+      "read": false,
+      "link": "/quality-storage"
+    },
+    {
+      "id": "ntf-2",
+      "title": "Low Stock Alert: 2 Materials",
+      "message": "Toy Red Masterbatch (210 kg) and Pad Printing Ink (180 kg) are below minimum levels.",
+      "type": "error",
+      "createdAt": "2026-12-22T14:20:00Z",
+      "read": false,
+      "link": "/procurement"
+    },
+    {
+      "id": "ntf-3",
+      "title": "Dispatch #DISP-006 Ready",
+      "message": "4,540 pcs of Kinder Joy Toy ABC cleared for Ferrero Rocher.",
+      "type": "success",
+      "createdAt": "2026-12-22T16:05:00Z",
+      "read": false,
+      "link": "/dispatch"
+    }
+  ],
+  "auditLogs": [
+    {
+      "id": "aud-1",
+      "timestamp": "2026-12-22T16:12:00Z",
+      "actor": "Rahul Sharma",
+      "role": "production_supervisor",
+      "module": "Manufacturing",
+      "action": "STAGE_COMPLETED",
+      "entityType": "ProductionBatch",
+      "entityId": "batch-14",
+      "summary": "Batch BATCH-014 completed Printing by Rahul Sharma"
+    },
+    {
+      "id": "aud-2",
+      "timestamp": "2026-12-22T16:08:00Z",
+      "actor": "Sneha Patil",
+      "role": "quality_manager",
+      "module": "Quality & Storage",
+      "action": "QC_PASSED",
+      "entityType": "QualityInspection",
+      "entityId": "qc-2",
+      "summary": "QC Passed for Batch BATCH-013 by Sneha Patil"
+    },
+    {
+      "id": "aud-3",
+      "timestamp": "2026-12-22T16:05:00Z",
+      "actor": "Rohan Mehta",
+      "role": "dispatch_manager",
+      "module": "Dispatch",
+      "action": "DISPATCH_SCHEDULED",
+      "entityType": "DispatchOrder",
+      "entityId": "disp-3",
+      "summary": "Dispatch #DISP-006 scheduled to Ferrero Rocher"
+    },
+    {
+      "id": "aud-4",
+      "timestamp": "2026-12-22T15:50:00Z",
+      "actor": "Sneha Patil",
+      "role": "quality_manager",
+      "module": "Quality & Storage",
+      "action": "REWORK_APPROVED",
+      "entityType": "ReworkOrder",
+      "entityId": "rw-2",
+      "summary": "Rework approved for Batch BATCH-012 (Welding)"
+    },
+    {
+      "id": "aud-5",
+      "timestamp": "2026-12-22T14:00:00Z",
+      "actor": "Gaurav Birari",
+      "role": "super_admin",
+      "module": "Demand & Planning",
+      "action": "PLAN_APPROVED",
+      "entityType": "ProductionPlan",
+      "entityId": "plan-1",
+      "summary": "Production plan for FR-2026-001 has been approved"
+    },
+    {
+      "id": "aud-6",
+      "timestamp": "2026-12-21T14:00:00Z",
+      "actor": "Sneha Patil",
+      "role": "quality_manager",
+      "module": "Quality & Storage",
+      "action": "REWORK_CREATED",
+      "entityType": "ReworkOrder",
+      "entityId": "rw-1",
+      "summary": "Rework RW-2026-001 created for 70 Welding-defect pcs in BATCH-001"
+    }
+  ],
+  "idempotencyKeys": {}
+}
